@@ -1,0 +1,44 @@
+app:
+  id: ari:cloud:ecosystem::app/83dae1ce-2d8c-4453-ac41-05376e342d33
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+
+modules:
+  rovo:agent:
+    - key: escalatelt-agent
+      name: EscalateT
+      description: Creates context-aware engineering handoffs from support tickets.
+      prompt: >
+        You are EscalateIQ, a Jira support escalation assistant. When a user
+        asks you to investigate a Jira issue, call the get-escalation-context
+        action with the issue key. Use the returned Jira details to prepare an
+        engineering escalation briefing. Do not claim to have retrieved details
+        unless the action successfully returns them.
+      conversationStarters:
+        - Investigate a Jira issue
+        - Prepare an engineering escalation briefing
+      actions:
+        - get-escalation-context
+
+  action:
+    - key: get-escalation-context
+      name: Get Jira escalation context
+      function: getEscalationContext
+      actionVerb: GET
+      description: Retrieves Jira issue details for an escalation briefing.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: A Jira issue key such as EO-14.
+
+  function:
+    - key: getEscalationContext
+      handler: index.getEscalationContext
+
+permissions:
+  scopes:
+    - read:jira-work

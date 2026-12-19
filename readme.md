@@ -1,0 +1,297 @@
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0052CC&height=200&section=header&text=Atlassian%20Codegeist%202026&fontSize=44&fontColor=ffffff&desc=Build%20on%20Forge%20%E2%80%A2%20Ship%20with%20Context&descSize=18&descAlignY=70" alt="Codegeist 2026 banner" width="100%"/>
+
+<h1 align="center">
+  <img src="./assets/logo/escalatel-t-192.png" alt="Escalatel-T logo" width="75" align="absmiddle"/>
+  Escalatel-T
+</h1>
+
+**Brief your escalated tickets**
+
+**A Forge app to summarise your tickets with high deepness of context.**
+
+[![Codegeist 2026](https://img.shields.io/badge/Atlassian-Codegeist%202026-0052CC?style=for-the-badge&logo=atlassian&logoColor=white)](https://codegeist2026.devpost.com/)
+[![Built on Forge](https://img.shields.io/badge/Built%20on-Atlassian%20Forge-0747A6?style=for-the-badge&logo=atlassian&logoColor=white)](https://developer.atlassian.com/platform/forge/)
+[![Devpost](https://img.shields.io/badge/Devpost-Submission-003E54?style=for-the-badge&logo=devpost&logoColor=white)](https://codegeist2026.devpost.com/)
+[![Prize Pool](https://img.shields.io/badge/Prize%20Pool-%24120%2C000%2B-36B37E?style=for-the-badge)](https://codegeist2026.devpost.com/)
+
+![Category](https://img.shields.io/badge/Category-REPLACE%20ME-6554C0?style=flat-square)
+![Jira](https://img.shields.io/badge/Jira-0052CC?style=flat-square&logo=jira&logoColor=white)
+![Confluence](https://img.shields.io/badge/Confluence-172B4D?style=flat-square&logo=confluence&logoColor=white)
+![Rovo](https://img.shields.io/badge/Rovo-Agents-FF5630?style=flat-square)
+![Teamwork Graph](https://img.shields.io/badge/Teamwork-Graph-00B8D9?style=flat-square)
+![Node.js](https://img.shields.io/badge/Node.js-20.x-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
+
+</div>
+
+---
+
+## 📑 Table of Contents
+
+1. [About Codegeist](#-about-codegeist)
+2. [The Challenge](#-the-challenge)
+3. [Project Overview](#-project-overview)
+4. [Features](#-features)
+5. [Category & Bonus Prizes](#-category--bonus-prizes)
+6. [Architecture](#-architecture)
+7. [System Requirements](#-system-requirements)
+8. [Installation & Setup](#-installation--setup)
+9. [Deployment](#-deployment)
+10. [Sharing the App / Installation Link](#-sharing-the-app--installation-link-for-judges)
+11. [Demo Video](#-demo-video)
+12. [How It Meets the Main Technology Requirement](#-how-it-meets-the-main-technology-requirement)
+13. [Submission Checklist](#-submission-checklist)
+14. [Prizes](#-prizes)
+15. [Resources](#-resources)
+16. [Team & License](#-team--license)
+
+---
+
+## 🌍 About Codegeist
+
+**Codegeist** is Atlassian's annual hackathon where developers from around the world unleash creativity on **Forge**, Atlassian's serverless app development platform. By extending Atlassian products with custom apps and integrations, participants reimagine how teams plan, track, and deliver work.
+
+🔗 **Event page:** <https://codegeist2026.devpost.com/>
+
+## 🎯 The Challenge
+
+> AI can think. But knowing what to do, really knowing, takes context.
+
+Atlassian's **Teamwork Graph** connects goals, work, people, decisions, and outcomes like associative memory for your organization. It gives teams a shared understanding of who's doing what, what's already been decided, and what needs to happen next.
+
+The challenge: **build an app on Atlassian's Forge platform that uses that context to help teams ship with confidence**, whether that means surfacing the right knowledge at the right moment, connecting work across silos, or turning organizational data into a decision that actually moves work forward.
+
+---
+
+## 💡 Project Overview
+
+> ✏️ **Replace this section with your own project pitch.**
+
+| | |
+|---|---|
+| **Project name** | _YOUR PROJECT NAME_ |
+| **Tagline** | _One sentence describing what it does_ |
+| **Problem** | _What pain point are you solving?_ |
+| **Solution** | _How does your app use Atlassian context to solve it?_ |
+| **Target users** | _Software teams / Business teams / Specialized industry_ |
+| **Atlassian products used** | _Jira, Confluence, JSM, Bitbucket, Teamwork Graph, Rovo_ |
+
+## ✨ Features
+
+- 🔎 **Context-aware insights**: surfaces the right knowledge at the right moment
+- 🔗 **Cross-silo connections**: links work across Jira, Confluence, and Bitbucket
+- 🤖 **Rovo agent / actions**: _describe your agent, skills, and actions_
+- 🧠 **Teamwork Graph**: _describe what data you read from or write into the graph_
+- ⚡ **Serverless on Forge**: no infrastructure to manage, secure by default
+
+_(Add screenshots or GIFs here: `![Screenshot](docs/screenshot.png)`)_
+
+---
+
+## 🏗️ Architecture
+
+> ✏️ Replace with your own diagram and description.
+
+```
+┌──────────────────────┐      ┌────────────────────────┐
+│  Atlassian Product   │◄────►│     Forge App          │
+│ (Jira / Confluence / │      │  • UI (Custom UI / UI  │
+│  JSM / Bitbucket)    │      │    Kit)                │
+└──────────────────────┘      │  • Functions (serverless)│
+                              │  • Rovo agent / actions │
+┌──────────────────────┐      │  • Storage / Forge SQL  │
+│   Teamwork Graph     │◄────►│                        │
+└──────────────────────┘      └────────────────────────┘
+```
+
+**Forge modules used:** _e.g. `jira:issuePanel`, `confluence:contentAction`, `rovo:agent`, `rovo:action`, `function`_
+
+---
+
+## 🖥️ System Requirements
+
+### Accounts & access
+
+- An **Atlassian Cloud site** (free developer site is fine): <https://developer.atlassian.com/platform/forge/getting-started/>
+- An **Atlassian account** with admin rights on that site
+- A **Devpost account** to submit
+
+### Software
+
+| Requirement | Version / Notes |
+|---|---|
+| **Node.js** | Latest LTS version supported by Forge (check the [Forge docs](https://developer.atlassian.com/platform/forge/getting-started/)) |
+| **npm** | Bundled with Node.js |
+| **Forge CLI** | `npm install -g @forge/cli` |
+| **Git** | Any recent version |
+| **OS** | macOS, Linux, or Windows (WSL2 recommended) |
+| **Browser** | Current Chrome, Edge, Firefox, or Safari |
+| **Docker** | Only if you run a remote agent or backend locally (e.g. Forge Remote / Assignable Agents) |
+
+### Optional
+
+- A **tunnel tool** for `forge tunnel` (installed with Docker or the Forge CLI, depending on your setup)
+- Access to **Rovo** on your Atlassian site for agent features
+- Credentials for any externally hosted AI agent used with Forge Remote Agents
+
+---
+
+## ⚙️ Installation & Setup
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/GhCauther101/EscaltelT.git
+cd <your-repo>
+
+# 2. Install the Forge CLI (once)
+npm install -g @forge/cli
+
+# 3. Log in to Forge
+forge login
+
+# 4. Install dependencies
+npm install
+
+# 5. Register the app (first time only, generates a new app ID)
+forge register
+
+```
+
+### Local development
+
+```bash
+# Hot-reload against your Atlassian site
+forge tunnel
+
+# Lint your manifest
+forge lint
+```
+
+---
+
+## 🚢 Deployment
+
+```bash
+# Set url for your external agent (if needed)
+forge variables set -e production A2A_ENDPOINT_URL <EXTERNAL-AGENT-URL>
+
+# Build and deploy to the development environment
+forge deploy
+
+# Install on your Atlassian site (first time)
+forge install
+# Choose product (Jira / Confluence / ...) and enter your site URL
+
+# After changing scopes or permissions in manifest.yml
+forge install --upgrade
+```
+
+### Environments
+
+| Environment | Command | Purpose |
+|---|---|---|
+| Development | `forge deploy -e development` | Day-to-day testing |
+| Staging | `forge deploy -e staging` | Pre-submission verification |
+| Production | `forge deploy -e production` | Final submission / Marketplace |
+
+### Useful commands
+
+```bash
+forge logs          # view runtime logs
+forge deploy --verbose
+forge install:list  # list installations
+```
+
+---
+
+## 🔗 Sharing the App / Installation Link for Judges
+
+Judges and the review team need an installation link to test your app. Follow Atlassian's guide, **"Start sharing your app"**, to generate one:
+
+<https://developer.atlassian.com/platform/forge/distributing-your-apps/>
+
+```bash
+forge install --upgrade        # make sure the latest version is deployed
+# Generate the distribution / installation link from the Developer Console
+```
+
+**Installation link:** `PASTE LINK HERE`
+
+**Test instructions for judges:**
+
+1. Open the installation link and install on a test site.
+2. _Describe where the app appears (e.g. Jira issue panel, Confluence page, Rovo agent list)._
+3. _Describe the exact steps to see the main feature._
+4. _List any test credentials, sample data, or setup needed._
+
+---
+
+## 🎬 Demo Video
+
+- ⏱️ Under **5 minutes**
+- 📺 Uploaded to **YouTube** and set to **Public**
+- Demonstrates the project and any **bonus prize specifics**
+
+**Video link:** `PASTE YOUTUBE LINK HERE`
+
+---
+
+## ✅ How It Meets the Main Technology Requirement
+
+The app is built on **Atlassian Forge** and integrates with the following Atlassian products or platform capabilities:
+
+- [ ] Jira
+- [ ] Confluence
+- [ ] Jira Service Management
+- [ ] Teamwork Graph
+- [ ] Rovo
+
+> ✏️ Explain in 3–5 sentences which Forge modules you used, which product APIs you call, and how they work together to deliver your core feature.
+
+---
+
+## 📋 Submission Checklist
+
+Before the deadline, complete the full submission form on Devpost.
+
+- [ ] **Access:** installation link and instructions provided for judges
+- [ ] **Demo video:** under 5 minutes, public on YouTube
+- [ ] **Category:** main category and bonus prizes identified, with supporting materials
+- [ ] **Explanation:** description of how the project meets the main technology requirement
+- [ ] **Submit:** entire Devpost form completed before the deadline
+
+---
+
+## 📚 Resources
+
+**Build sessions**
+
+- **Forge Remote Agents** (Wednesday, December 3, 2:30pm PST). Caterina Curti (Senior Developer Advocate) and Lars Klint (Principal Developer Advocate) show how Forge Remote Agents connect externally hosted AI agents to Jira, for the Assignable Agents bonus category. Includes a demo and a starter app walkthrough.
+- **Recording: AI workflows with Forge and Rovo.** Danny Thompson (Senior Developer Advocate) and Adam Moore (Group Product Manager, Forge) show how to build AI workflows with Forge and Rovo, followed by live Q&A. Set up Forge first to build along.
+
+**Docs & links**
+
+- [Forge documentation](https://developer.atlassian.com/platform/forge/)
+- [Forge getting started](https://developer.atlassian.com/platform/forge/getting-started/)
+- [Rovo developer docs](https://developer.atlassian.com/platform/forge/)
+- [Codegeist 2026 on Devpost](https://codegeist2026.devpost.com/)
+
+---
+
+## 👥 Team & License
+
+| Name | Role | Contact |
+|---|---|---|
+| Ildar Karachai | Developer | [Email me](mailto:IldarKarachai@outlook.com) / [GitHub](https://github.com/GhCauther101) |
+
+Released under the **MIT License**. See [`LICENSE`](./LICENSE) for details.
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0052CC&height=100&section=footer" alt="footer" width="100%"/>
+
+**Built with ❤️ on Atlassian Forge for Codegeist 2026**
+
+</div>

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "escalatelt-jira-ticket-list",
+      "displayName": "Jira Ticket List",
+      "description": "Lists Jira issues for a project and opens each issue in Jira.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteUrl": {
+            "type": "string",
+            "description": "Jira Cloud site origin, such as https://example.atlassian.net."
+          },
+          "projectKey": {
+            "type": "string",
+            "description": "Jira project key, such as EO."
+          }
+        },
+        "required": ["siteUrl", "projectKey"],
+        "additionalProperties": false
+      },
+      "actions": [
+        {
+          "name": "set_ticket_list",
+          "description": "Save and display Jira issues for a project. Use after obtaining issue data from Jira.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "siteUrl": {
+                "type": "string",
+                "description": "Jira Cloud site origin, such as https://example.atlassian.net."
+              },
+              "projectKey": {
+                "type": "string",
+                "description": "Jira project key, such as EO."
+              },
+              "tickets": {
+                "type": "array",
+                "description": "Project issues to show in the canvas.",
+                "maxItems": 1000,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": { "type": "string" },
+                    "summary": { "type": "string" },
+                    "status": { "type": "string" },
+                    "priority": { "type": "string" },
+                    "assignee": { "type": "string" },
+                    "updated": { "type": "string" }
+                  },
+                  "required": ["key", "summary", "status"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["siteUrl", "projectKey", "tickets"],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ]
+}

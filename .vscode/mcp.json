@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"escalatelt-mcp": {
+			"url": "https://mcp.atlassian.com/forge/83dae1ce-2d8c-4453-ac41-05376e342d33",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}

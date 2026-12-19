@@ -3,6 +3,7 @@ import asyncio
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
+
 app = FastAPI(title="EscalateIT Dev & Motion Pipeline A2A Agent")
 
 # 1. A2A v1.0 Agent Card Discovery Endpoint

@@ -6,6 +6,9 @@ from fastapi.responses import JSONResponse, StreamingResponse
 
 app = FastAPI(title="EscalateIT Log & Trace Analyzer")
 
+@app.get("/")
+def data(req: Request):
+    return "Hello World"
 
 @app.get("/.well-known/agent.json")
 async def discover_card(request: Request):

@@ -2,7 +2,7 @@ import json
 from fastapi.testclient import TestClient
 from server import app
 
-client = TestClient(app)
+client = TestClient(app, client=("https://fastapi-example-wy7e.onrender.com", 10000))
 
 
 def post_rpc(text: str, method: str = "SendMessage"):

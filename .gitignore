@@ -1,3 +1,4 @@
 **/node_modules/
 **/.env
-**/.manifest2.yml
+**/.pytest_cache
+**/__pycache__

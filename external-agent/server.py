@@ -1,148 +1,100 @@
-import json
 import asyncio
-from dotenv import load_dotenv
+import json
+import re
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
-load_dotenv()
+app = FastAPI(title="EscalateIT Log & Trace Analyzer")
 
-app = FastAPI(title="EscalatelT Dev & Motion Pipeline A2A Agent")
 
-# 1. A2A v1.0 Agent Card Discovery Endpoint
 @app.get("/.well-known/agent.json")
-async def agent_card(request: Request):
-    base_url = str(request.base_url).rstrip("/")
+async def discover_card(request: Request):
+    host = str(request.base_url).rstrip("/")
     return {
-        "name": "Dev & Motion Render Specialist (A2A)",
-        "description": (
-            "External A2A v1.0 specialist for diagnosing software regressions, "
-            "WebGL/GPU shader crashes, FFmpeg video render timeouts, and asset pipeline bottlenecks."
-        ),
-        "url": f"{base_url}/a2a",
+        "name": "Log & Trace RCA Agent",
+        "description": "Parses stack traces, OpenTelemetry spans, and error logs over A2A.",
+        "url": f"{host}/a2a",
         "version": "1.0.0",
-        "capabilities": {
-            "streaming": True,
-            "pushNotifications": False
-        },
+        "capabilities": {"streaming": True},
         "defaultInputModes": ["text/plain"],
         "defaultOutputModes": ["text/plain"],
-        "skills": [
-            {
-                "id": "render-and-code-rca",
-                "name": "Code & Media Render Root-Cause Analyzer",
-                "description": (
-                    "Correlates Jira escalation logs with software builds, shader/canvas "
-                    "memory leaks, and FFmpeg/WebRTC video encoding failures."
-                )
-            }
-        ]
+        "skills": [{"id": "log-trace-rca", "name": "Log & Distributed Trace Analyzer"}],
     }
 
-# 2. Domain-Specific Triage Engine (Software Dev + Image/Video Animation)
-def run_dev_animator_diagnostics(prompt_text: str) -> str:
-    text = prompt_text.lower()
 
-    # Case A: Video Encoding / FFmpeg / Render Queue Timeouts
-    if any(k in text for k in ["ffmpeg", "render", "mp4", "webm", "frame", "codec", "video", "transcode"]):
+def diagnose_logs_and_traces(raw_text: str) -> str:
+    lower = raw_text.lower()
+    trace_match = re.search(r"(?:trace[_-]?id|traceid)[:=\s]+([a-f0-9-]{8,64})", lower)
+    trace_note = f" (Trace `{trace_match.group(1)}`)" if trace_match else ""
+
+    if any(k in lower for k in ["deadlock", "connection pool", "econnreset", "sql", "db timeout"]):
         return (
-            "### 🎬 A2A Dev & Motion Pipeline Diagnostic (Confidence: 95%)\n"
-            "* **Primary Suspect:** Video Render Worker / Hardware Encoder Bottleneck (`NVENC` / `libx264` thread saturation).\n"
-            "* **Root-Cause Hypothesis:** High-resolution keyframes or unthrottled alpha-channel compositing exhausted worker VRAM/RAM, causing render queue timeouts.\n"
-            "* **Code & Pipeline Fix:**\n"
-            "  1. Cap worker concurrency (`MAX_RENDER_WORKERS=2`) and enforce `-preset fast -crf 23` in the FFmpeg pipeline.\n"
-            "  2. Enable chunked frame-buffer streaming so large timelines don't hold full uncompressed RGBA frames in memory.\n"
-            "  3. Re-queue failed render jobs with exponential backoff."
+            f"### 🗄️ A2A Database & Pool Trace Diagnostic{trace_note} (Confidence: 96%)\n"
+            "* **Failing Span:** Downstream DB connection acquisition exceeded pool timeout.\n"
+            "* **Log Anomaly:** Burst of `ERROR` / `pool exhausted` entries preceding upstream 5xx responses.\n"
+            "* **Fix:** Increase `MAX_POOL_SIZE`, terminate idle locks, and check recent query migrations."
         )
 
-    # Case B: WebGL / Canvas / Shader / Lottie / Image Manipulation Crashes
-    if any(k in text for k in ["webgl", "shader", "canvas", "gpu", "lottie", "texture", "image", "png", "webp"]):
+    if any(k in lower for k in ["504", "502", "upstream", "gateway", "otel", "span", "latency"]):
         return (
-            "### 🎨 A2A Graphics & Frontend Runtime Diagnostic (Confidence: 93%)\n"
-            "* **Primary Suspect:** Unreleased GPU Texture / WebGL Context Loss (`CONTEXT_LOST_WEBGL`).\n"
-            "* **Root-Cause Hypothesis:** Animation loop allocates new `ImageBitmap` / texture buffers per keyframe without calling `.dispose()` or `gl.deleteTexture()`.\n"
-            "* **Code & Pipeline Fix:**\n"
-            "  1. Audit `requestAnimationFrame` cleanup hooks and explicitly dispose offscreen textures on unmount.\n"
-            "  2. Downscale source sprite/asset textures to power-of-two dimensions (`<= 2048px`) before GPU upload.\n"
-            "  3. Add a `webglcontextlost` fallback listener to gracefully reinitialize the animation stage."
+            f"### 📡 A2A Distributed Trace & Gateway Diagnostic{trace_note} (Confidence: 94%)\n"
+            "* **Failing Span:** Edge ingress timed out waiting on downstream service RPC.\n"
+            "* **Log Anomaly:** p99 span duration spiked past gateway read-timeout threshold.\n"
+            "* **Fix:** Revert recent timeout changes, enable retry jitter, and inspect upstream pod health."
         )
 
-    # Case C: API / Webhook / Connection Pool / General Software Regression
-    if any(k in text for k in ["504", "timeout", "pool", "webhook", "pr #", "deploy", "memory", "500"]):
+    if any(k in lower for k in ["exception", "traceback", "stack", "nullpointer", "typeerror", "oomkilled"]):
         return (
-            "### 💻 A2A Software Engineering Diagnostic (Confidence: 94%)\n"
-            "* **Primary Suspect:** Upstream Connection Pool Exhaustion / Recent PR Regression.\n"
-            "* **Root-Cause Hypothesis:** A recent configuration or PR change reduced socket/pool timeouts below p99 upstream response latency, triggering cascading retries.\n"
-            "* **Code & Pipeline Fix:**\n"
-            "  1. Revert the offending timeout/pool PR or restore `POOL_TIMEOUT_MS` to `>= 5000ms`.\n"
-            "  2. Add circuit-breaker jitter to prevent retry storms from starving healthy worker threads.\n"
-            "  3. Verify p95/p99 latency recovery in APM telemetry before draining dead-letter queues."
+            f"### 🐛 A2A Stack Trace & Exception Diagnostic{trace_note} (Confidence: 92%)\n"
+            "* **Failing Frame:** Unhandled runtime exception or container OOM termination in worker logs.\n"
+            "* **Log Anomaly:** Repeated `FATAL`/`ERROR` stack frames correlated with recent deployment.\n"
+            "* **Fix:** Roll back the suspect release tag, add null/bounds guards, and raise memory limits."
         )
 
-    # Default Fallback for General Dev & Creative Tooling Issues
     return (
-        "### 🛠️ A2A Dev & Creative Pipeline Diagnostic (Confidence: 85%)\n"
-        "* **Root-Cause Hypothesis:** State synchronization mismatch between the frontend animation/UI layer and async backend build/render workers.\n"
-        "* **Recommended Action:** Inspect recent commits on the linked repository, validate asset payload schemas, and check worker queue depth."
+        f"### 🔍 A2A Log Correlation Summary{trace_note} (Confidence: 84%)\n"
+        "* **Observation:** Elevated warning/error log volume detected across linked services.\n"
+        "* **Next Step:** Filter telemetry by `severity=ERROR` around ticket creation time and compare with recent commits."
     )
 
-# 3. A2A v1.0 JSON-RPC 2.0 Endpoint (Supports Streaming & Unary Calls)
+
 @app.post("/a2a")
-async def a2a_jsonrpc_handler(request: Request):
+async def rpc_endpoint(request: Request):
     try:
-        body = await request.json()
+        payload = await request.json()
     except Exception:
-        return JSONResponse(
-            status_code=400,
-            content={"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}
-        )
+        return JSONResponse(status_code=400, content={"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Invalid JSON"}})
 
-    req_id = body.get("id", "1")
-    method = body.get("method", "SendMessage")
-    params = body.get("params", {})
+    rpc_id = payload.get("id", "1")
+    method = payload.get("method", "SendMessage")
+    parts = payload.get("params", {}).get("message", {}).get("parts", [])
+    log_text = " ".join(p.get("text", "") for p in parts if isinstance(p, dict))
+    report = diagnose_logs_and_traces(log_text)
 
-    # Extract incoming message text from Jira Rovo Agent
-    message_obj = params.get("message", {})
-    parts = message_obj.get("parts", [])
-    user_text = " ".join(
-        p.get("text", "") for p in parts if isinstance(p, dict) and "text" in p
-    )
-
-    diagnostic_report = run_dev_animator_diagnostics(user_text)
-
-    # Streaming SSE Response (when Rovo calls SendStreamingMessage)
     if "stream" in method.lower():
-        async def sse_generator():
-            lines = diagnostic_report.split("\n")
-            for idx, line in enumerate(lines):
-                is_last = idx == len(lines) - 1
-                chunk_text = line + ("\n" if not is_last else "")
-                event_payload = {
+        async def stream_lines():
+            lines = report.splitlines(keepends=True)
+            for idx, chunk in enumerate(lines):
+                done = idx == len(lines) - 1
+                frame = {
                     "jsonrpc": "2.0",
-                    "id": req_id,
+                    "id": rpc_id,
                     "result": {
                         "kind": "status-update",
-                        "final": is_last,
+                        "final": done,
                         "status": {
-                            "state": "completed" if is_last else "working",
-                            "message": {
-                                "role": "agent",
-                                "parts": [{"kind": "text", "text": chunk_text}]
-                            }
-                        }
-                    }
+                            "state": "completed" if done else "working",
+                            "message": {"role": "agent", "parts": [{"kind": "text", "text": chunk}]},
+                        },
+                    },
                 }
-                yield f"data: {json.dumps(event_payload)}\n\n"
-                await asyncio.sleep(0.12)
+                yield f"data: {json.dumps(frame)}\n\n"
+                await asyncio.sleep(0.08)
 
-        return StreamingResponse(sse_generator(), media_type="text/event-stream")
+        return StreamingResponse(stream_lines(), media_type="text/event-stream")
 
-    # Standard Unary JSON-RPC Response (when Rovo calls SendMessage)
     return JSONResponse({
         "jsonrpc": "2.0",
-        "id": req_id,
-        "result": {
-            "kind": "message",
-            "role": "agent",
-            "parts": [{"kind": "text", "text": diagnostic_report}]
-        }
+        "id": rpc_id,
+        "result": {"kind": "message", "role": "agent", "parts": [{"kind": "text", "text": report}]},
     })

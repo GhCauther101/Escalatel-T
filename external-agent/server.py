@@ -2,13 +2,14 @@ import asyncio
 import json
 import re
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse, PlainTextResponse
+
 
 app = FastAPI(title="EscalateIT Log & Trace Analyzer")
 
 @app.get("/")
-def data(req: Request):
-    return "Hello World"
+def data():
+    return PlainTextResponse("Hello World")
 
 @app.get("/.well-known/agent.json")
 async def discover_card(request: Request):

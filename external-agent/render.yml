@@ -5,4 +5,4 @@ services:
     plan: free
     autoDeploy: false
     buildCommand: pip install -r ./external-agent/requirements.txt
-    startCommand: uvicorn ./external-agent/server:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn server:app --app-dir external-agent --host 0.0.0.0 --port $PORT

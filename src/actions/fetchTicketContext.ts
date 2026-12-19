@@ -2,6 +2,7 @@ import api, { route } from '@forge/api';
 import { extractPlainTextFromAdf, redactSensitiveData } from '../utils/pilRedactor';
 import { evaluateSlaRisk } from '../utils/slaCalculator';
 import { fetchTeamworkGraphContext } from '../graph/queries';
+import { invokeExternalLogTraceAgent } from '../utils/extrenalA2aClient';
 
 export async function fetchContextHandler(payload: { issueKey: string }, context: any) {
   const issueKey = (payload.issueKey || '').trim().toUpperCase();
@@ -62,6 +63,18 @@ export async function fetchContextHandler(payload: { issueKey: string }, context
   // 4. Traverse Teamwork Graph for linked Confluence runbooks, PRs, and owning team
   const cloudId = context?.installContext?.split('/').pop() || '';
   const graphContext = await fetchTeamworkGraphContext(issue.id, issueKey, cloudId);
+  const highSignalComments = processedComments
+    .filter((c) => !c.isBotNoise)
+    .map((c) => `[${c.author}]: ${c.body}`);
+
+  const externalA2aDiagnostics = await invokeExternalLogTraceAgent(
+    issueKey,
+    fields.summary || '',
+    sanitizedDescription,
+    highSignalComments
+  );
+
+  // Include externalA2aDiagnostics in your returned object:
 
   return {
     issueKey,
@@ -76,6 +89,9 @@ export async function fetchContextHandler(payload: { issueKey: string }, context
     description: sanitizedDescription,
     slaAssessment,
     comments: processedComments,
-    teamworkGraph: graphContext
+    teamworkGraph: graphContext, 
+    externalA2aDiagnostics
   };
 }
+
+

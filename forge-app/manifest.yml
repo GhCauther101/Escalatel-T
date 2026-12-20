@@ -7,8 +7,10 @@ app:
       AI commander: synthesizes Jira, scores SLA risk, links runbooks/PRs & bridges redacted MCP to IDEs.
     keywords:
       - escalation
-      - triage
+      - incident-triage
       - sla-brief
+      - root-cause-analysis
+
   id: ari:cloud:ecosystem::app/83dae1ce-2d8c-4453-ac41-05376e342d33
   
 

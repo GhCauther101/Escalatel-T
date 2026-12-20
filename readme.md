@@ -92,21 +92,25 @@ _(Add screenshots or GIFs here: `![Screenshot](docs/screenshot.png)`)_
 
 ## 🏗️ Architecture
 
-> ✏️ Replace with your own diagram and description.
 
-```
-┌──────────────────────┐      ┌────────────────────────┐
-│  Atlassian Product   │◄────►│     Forge App          │
-│ (Jira / Confluence / │      │  • UI (Custom UI / UI  │
-│  JSM / Bitbucket)    │      │    Kit)                │
-└──────────────────────┘      │  • Functions (serverless)│
-                              │  • Rovo agent / actions │
-┌──────────────────────┐      │  • Storage / Forge SQL  │
-│   Teamwork Graph     │◄────►│                        │
-└──────────────────────┘      └────────────────────────┘
-```
+<p align="center">
+  <a href="assets/architecture.svg">
+    <img src="assets/architecture.svg" alt="Escalatel-T architecture diagram" width="100%"/>
+  </a>
+</p>
 
-**Forge modules used:** _e.g. `jira:issuePanel`, `confluence:contentAction`, `rovo:agent`, `rovo:action`, `function`_
+> 🔍 **Interactive version:** open [`assets/architecture.svg`](assets/architecture.svg) directly in a browser (download it, or serve it with GitHub Pages) to **scroll-zoom**, **drag to pan**, use the **+ / − / 1:1** buttons, or **double-click** to reset. GitHub's preview shows the static image only, because it blocks scripts inside images.
+
+**Flow in brief**
+
+1. The support / incident lead prompts the `rovo:agent` (`escalate-it-commander`), for example *"Brief EO-1"*.
+2. `rovo:action` `fetch-ticket-context` pulls the ticket and runs a **Teamwork Graph** hop query (Jira SLA timers and comments, Confluence runbooks and past post-mortems, linked PRs, commits and owning team).
+3. `rovo:skill` `escalation-synthesize-protocol` checks SLA breach risk, prioritises high-signal comments and enforces security and PII rules.
+4. If the issue involves complex logs or a code regression, `rovo:agentConnector` (A2A, JSON-RPC 2.0) hands it to an external specialist root-cause agent and gets a hypothesis back.
+5. The app synthesises a 5-section brief with secrets redacted and a formal severity, then `post-escalation-brief` writes it back to Jira.
+6. The brief is rendered in Rovo Chat, and exposed with graph context to engineers in their IDE through the Atlassian MCP server.
+
+**Forge modules used:** `rovo:agent`, `rovo:action`, `rovo:skill`, `rovo:agentConnector`, `rovo:mcp`
 
 ---
 
@@ -242,11 +246,11 @@ forge install --upgrade        # make sure the latest version is deployed
 
 The app is built on **Atlassian Forge** and integrates with the following Atlassian products or platform capabilities:
 
-- [ ] Jira
-- [ ] Confluence
-- [ ] Jira Service Management
-- [ ] Teamwork Graph
-- [ ] Rovo
+- [x] Jira
+- [x] Confluence
+- [x] Jira Service Management
+- [x] Teamwork Graph
+- [x] Rovo
 
 > ✏️ Explain in 3–5 sentences which Forge modules you used, which product APIs you call, and how they work together to deliver your core feature.
 
@@ -258,9 +262,9 @@ Before the deadline, complete the full submission form on Devpost.
 
 - [ ] **Access:** installation link and instructions provided for judges
 - [ ] **Demo video:** under 5 minutes, public on YouTube
-- [ ] **Category:** main category and bonus prizes identified, with supporting materials
-- [ ] **Explanation:** description of how the project meets the main technology requirement
-- [ ] **Submit:** entire Devpost form completed before the deadline
+- [x] **Category:** ['cotegiry definition, with supporting materials'](./docs/Category%20definition.md)
+- [x] **Explanation:** ['description of how the project meets the main technology requirement'](./docs/Chanllanges.md)
+- [-] **Submit:** entire Devpost form completed before the deadline
 
 ---
 

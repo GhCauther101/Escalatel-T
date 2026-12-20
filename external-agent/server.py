@@ -5,7 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse, PlainTextResponse
 
 
-app = FastAPI(title="EscalateIT Log & Trace Analyzer")
+app = FastAPI(title="EscalateI-T Log & Trace Analyzer")
 
 @app.get("/")
 def data():

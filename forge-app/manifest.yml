@@ -1,3 +1,17 @@
+app:
+  runtime:
+    name: nodejs26.x
+  rovo:
+    tag: escl-t
+    description: >
+      AI commander: synthesizes Jira, scores SLA risk, links runbooks/PRs & bridges redacted MCP to IDEs.
+    keywords:
+      - escalation
+      - triage
+      - sla-brief
+  id: ari:cloud:ecosystem::app/83dae1ce-2d8c-4453-ac41-05376e342d33
+  
+
 modules:
   # 1. Core Rovo Agent
   rovo:agent:
@@ -104,15 +118,3 @@ permissions:
     - read:graph:page:confluence
     - read:graph:team:atlassian
     - read:graph:user:atlassian
-
-app:
-  runtime:
-    name: nodejs26.x
-  rovo:
-    tag: esc-it
-    description: Synthesize support escalation briefs from Jira tickets and Teamwork Graph
-    keywords:
-      - escalation
-      - triage
-      - sla-brief
-  id: ari:cloud:ecosystem::app/83dae1ce-2d8c-4453-ac41-05376e342d33

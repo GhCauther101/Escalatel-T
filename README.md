@@ -100,8 +100,8 @@ The challenge: **build an app on Atlassian's Forge platform that uses that conte
     <th colspan="2" align="center">Rovo chat</th>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/screens/preview-4.png" alt="Rovo chat: generating the escalation brief"/></td>
-    <td width="50%"><img src="assets/screens/preview-5.png" alt="Rovo chat: brief with redacted secrets"/></td>
+    <td width="50%"><img src="assets/screens/preview-8.png" alt="Rovo chat: generating the escalation brief"/></td>
+    <td width="50%"><img src="assets/screens/preview-9.png" alt="Rovo chat: brief with redacted secrets"/></td>
   </tr>
   <tr>
     <th colspan="2" align="center">VS Code</th>

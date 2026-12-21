@@ -4,32 +4,38 @@ app:
   rovo:
     tag: escl-t
     description: >
-      AI commander: synthesizes Jira, scores SLA risk, links runbooks/PRs & bridges redacted MCP to IDEs.
+      AI escalation commander for Jira that scores SLA risk, redacts secrets,
+      and connects to IDEs.
     keywords:
       - escalation
-      - incident-triage
-      - sla-brief
       - root-cause-analysis
+      - sla-brief
+  id: ari:cloud:ecosystem::app/fa44c53a-d271-4284-aefe-87f8b2083645
 
-  id: ari:cloud:ecosystem::app/83dae1ce-2d8c-4453-ac41-05376e342d33
-  
+resources:
+  - key: assets
+    path: static
 
 modules:
   # 1. Core Rovo Agent
   rovo:agent:
     - key: escalatelt-commander
       name: EscalatelT Brief Agent
+      icon: resource:assets;icons/escalatel-t-512.png
+
       description: >
-        Synthesizes executive support escalation briefs from Jira keys like EO-1,
-        evaluates SLA breach risk, and correlates Teamwork Graph runbooks and PRs.
+        Synthesizes executive support escalation briefs from Jira keys like
+        EO-1, evaluates SLA breach risk, and correlates Teamwork Graph runbooks
+        and PRs.
       prompt: >
-        You are the EscalatelT Commander, a decisive Site Reliability and Support
-        Escalation Lead. When given a Jira issue key (such as EO-1), always use
-        the escalation-synthesis-protocol skill:
-        1. Call fetch-ticket-context to gather Jira details, SLA timers, comments,
+        You are the EscalatelT Commander, a decisive Site Reliability and
+        Support Escalation Lead. When given a Jira issue key (such as EO-1),
+        always use the escalation-synthesis-protocol skill: 1. Call
+        fetch-ticket-context to gather Jira details, SLA timers, comments,
            and Teamwork Graph relationships.
-        2. Enforce strict PII and secret redaction before any output or external call.
-        3. Render the strict 5-section Escalation Brief and persist it back to the
+        2. Enforce strict PII and secret redaction before any output or external
+        call. 3. Render the strict 5-section Escalation Brief and persist it
+        back to the
            Jira ticket using post-escalation-brief.
       conversationStarters:
         - "Generate escalation brief for EO-1"
@@ -71,8 +77,8 @@ modules:
       function: postBriefHandler
       actionVerb: CREATE
       description: >
-        Formats the 5-section Escalation Brief into Atlassian Document Format (ADF),
-        posts it as a comment on the Jira ticket, and labels the issue.
+        Formats the 5-section Escalation Brief into Atlassian Document Format
+        (ADF), posts it as a comment on the Jira ticket, and labels the issue.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -83,7 +89,8 @@ modules:
           title: Calculated Severity
           type: string
           required: true
-          description: Severity classification (e.g., CRITICAL (P1), HIGH (P2), MODERATE (P3)).
+          description: Severity classification (e.g., CRITICAL (P1), HIGH (P2), MODERATE
+            (P3)).
         briefMarkdown:
           title: Formatted Escalation Brief
           type: string
@@ -109,6 +116,32 @@ modules:
       handler: index.fetchContextHandler
     - key: postBriefHandler
       handler: index.postBriefHandler
+
+  rovo:agentConnector:
+    - key: deep-rca-connector
+      name: Log & Trace A2A Analyzer
+      description: Connects via A2A v1.0 JSON-RPC to an external log and distributed trace analyzer.
+      productContexts:
+        - jira
+      protocols:
+        agent2Agent:
+          version: "1.0"
+          jsonRpcTransport:
+            endpoint: a2a-json-rpc-endpoint
+            streaming: true
+
+  endpoint:
+    - key: a2a-json-rpc-endpoint
+      remote: external-a2a-remote
+      auth:
+        appUserToken:
+          enabled: true
+      route:
+        path: /a2a
+
+remotes:
+  - key: external-a2a-remote
+    baseUrl: https://fastapi-example.onrender.com
 
 permissions:
   scopes:

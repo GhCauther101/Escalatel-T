@@ -283,7 +283,7 @@ The app is built on **Atlassian Forge** and integrates with the following Atlass
 - [ ] **Demo video:** under 5 minutes, public on YouTube
 - [x] **Category:** ['cotegiry definition, with supporting materials'](./docs/Category%20definition.md)
 - [x] **Explanation:** ['description of how the project meets the main technology requirement'](./docs/Chanllanges.md)
-- [-] **Submit:** entire Devpost form completed before the deadline
+- [x] **Submit:** entire Devpost form completed before the deadline
 
 ---
 

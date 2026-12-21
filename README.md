@@ -178,8 +178,8 @@ For more explicit details watch YouTube video.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/GhCauther101/EscaltelT.git
-cd <your-repo>
+git clone https://github.com/GhCauther101/Escaltel-T.git
+cd Escaltel-T
 
 # 2. Install the Forge CLI (once)
 npm install -g @forge/cli
@@ -247,6 +247,7 @@ forge install:list  # list installations
 Judges and the review team need an installation link to test your app. Follow Atlassian's guide, **"Start sharing your app"**, to generate one:
 
 <https://developer.atlassian.com/platform/forge/distributing-your-apps/>
+https://developer.atlassian.com/console/install/83dae1ce-2d8c-4453-ac41-05376e342d33?signature=AYABeMeNB0PxazOAEZiRjWAcnwoAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBVqEIVraB%2BPAUzb0i5D3x0wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNkEAfABQeSTQZqR3QIBEIA7Sg75AA6fNQDR0K8jpNDrGGwkFWc0EYEK%2Ft1vnLy1R7JIZprao9On0W7SVfbYoZRx8Sxj7GBayceC1icAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGPluEMs%2FN%2F8xsjnGQannc0AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMDN8kmII6iEHs%2F55AAgEQgDsGnS6Ie5g4dGIMmOo5WmG43ApAtP1GZOwWuNPfx3M34afXhYEzrI%2FXBSb3bL3yNeU4sKPSkGPth5u%2BVgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWc86Remlh7yjcKMAaTZPbkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxjMbiofCbZkuwHMnQCARCAO3WoOF7cDDQlrYUJaHjXgaCwGio%2Fs82FuXGuYr8YZbhDFYvT1MPPhKFAqKxVGxhWeMAa6rJdn5ubfr1%2FAgAAAAAMAAAQAAAAAAAAAAAAAAAAAL1lRWCyyJubfymx%2FhMxhrz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIywbQMvS2qcAaRDDlyDPDkHVqwLmOKpg2fXIW7X62ylCQYW9RCSocaHG972XixBtrVzmIuwUjfkWUxCJwvfXjqAs8%3D&product=jira&product=confluence
 
 ```bash
 forge install --upgrade        # make sure the latest version is deployed
@@ -281,8 +282,8 @@ The app is built on **Atlassian Forge** and integrates with the following Atlass
 
 - [x] **Access:** installation link and instructions provided for judges
 - [ ] **Demo video:** under 5 minutes, public on YouTube
-- [x] **Category:** ['cotegiry definition, with supporting materials'](./docs/Category%20definition.md)
-- [x] **Explanation:** ['description of how the project meets the main technology requirement'](./docs/Chanllanges.md)
+- [x] **Category:** [Category definition, with supporting materials](./docs/Category.md)
+- [x] **Explanation:** [Description of how the project meets the main technology requirement](./docs/Challenges.md)
 - [x] **Submit:** entire Devpost form completed before the deadline
 
 ---

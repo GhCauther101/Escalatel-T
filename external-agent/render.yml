@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: fastapi-example
+    name: estelt-a2a
     runtime: python
     plan: free
     autoDeploy: false

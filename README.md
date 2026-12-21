@@ -66,31 +66,66 @@ The challenge: **build an app on Atlassian's Forge platform that uses that conte
 
 ## 💡 Project Overview
 
-> ✏️ **Replace this section with your own project pitch.**
+> Escalated Jira tickets bury engineers in noise while the SLA clock runs. Escalatel-T is a Rovo agent that turns each ticket into a clear, secret-free brief with runbooks and owners from Teamwork Graph, in Jira and in VS Code.
 
 | | |
 |---|---|
-| **Project name** | _YOUR PROJECT NAME_ |
-| **Tagline** | _One sentence describing what it does_ |
-| **Problem** | _What pain point are you solving?_ |
-| **Solution** | _How does your app use Atlassian context to solve it?_ |
-| **Target users** | _Software teams / Business teams / Specialized industry_ |
-| **Atlassian products used** | _Jira, Confluence, JSM, Bitbucket, Teamwork Graph, Rovo_ |
+| **Project name** | Escalatel-T |
+| **Tagline** | Escalation brief agent to support in Jira. |
+| **Problem** | 	When a high-priority ticket is escalated, it quickly fills with dozens of comments: bot noise, half-pasted logs, and sometimes leaked secrets or customer data, all while an SLA clock runs. The on-call engineer loses critical minutes scrolling the thread, hunting for the right runbook, working out who owns the service, and copying context into their editor. |
+| **Solution** | 	Escalatel-T is a Rovo agent that turns an escalated Jira ticket into a short, action-ready brief. It scores SLA risk, filters out noise, masks secrets before any model or external call, pulls linked Confluence runbooks, pull requests and the owning team from Teamwork Graph, and can hand redacted logs to an external A2A specialist for a root-cause hypothesis. The brief is posted back to the issue, and the same context is available in VS Code through MCP. |
+| **Target users** | Support and incident-response teams and software developers teams  |
+| **Atlassian products used** | Jira, Confluence, Teamwork Graph, Rovo (agent, skill, agent connector, MCP) |
 
 ## ✨ Features
 
 - 🔎 **Context-aware insights**: surfaces the right knowledge at the right moment
-- 🔗 **Cross-silo connections**: links work across Jira, Confluence, and Bitbucket
-- 🤖 **Rovo agent / actions**: _describe your agent, skills, and actions_
-- 🧠 **Teamwork Graph**: _describe what data you read from or write into the graph_
-- ⚡ **Serverless on Forge**: no infrastructure to manage, secure by default
+- 🔗 **Cross-silo connections**: links work across Jira and Confluence
+- 🤖 **Rovo agent / actions**: describe your agent, skills, and actions
+- 🧠 **Teamwork Graph**: describe what data you read from or write into the graph
 
-_(Add screenshots or GIFs here: `![Screenshot](docs/screenshot.png)`)_
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <th colspan="2" align="center">Jira support</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screens/preview-1.png" alt="Jira support: escalated ticket EO-15"/></td>
+    <td width="50%"><img src="assets/screens/preview-2.png" alt="Jira support: escalation brief posted as a comment"/></td>
+  </tr>
+  <tr>
+    <th colspan="2" align="center">Rovo chat</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screens/preview-4.png" alt="Rovo chat: generating the escalation brief"/></td>
+    <td width="50%"><img src="assets/screens/preview-5.png" alt="Rovo chat: brief with redacted secrets"/></td>
+  </tr>
+  <tr>
+    <th colspan="2" align="center">VS Code</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screens/preview-6.png" alt="VS Code: MCP tool call"/></td>
+    <td width="50%"><img src="assets/screens/preview-7.png" alt="VS Code: escalation context returned"/></td>
+  </tr>
+</table>
+
+---
+
+## 🎬 Demo Video
+For more explicit details watch YouTube video.
+
+**Video link:**
+
+<a href="https://www.youtube.com/watch?v=VIDEO_ID">
+  <img src="https://img.shields.io/badge/YouTube-Watch%20Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch the Escalatel-T demo on YouTube"/>
+</a>
 
 ---
 
 ## 🏗️ Architecture
-
 
 <p align="center">
   <a href="assets/architecture.svg">
@@ -98,7 +133,6 @@ _(Add screenshots or GIFs here: `![Screenshot](docs/screenshot.png)`)_
   </a>
 </p>
 
-> 🔍 **Interactive version:** open [`assets/architecture.svg`](assets/architecture.svg) directly in a browser (download it, or serve it with GitHub Pages) to **scroll-zoom**, **drag to pan**, use the **+ / − / 1:1** buttons, or **double-click** to reset. GitHub's preview shows the static image only, because it blocks scripts inside images.
 
 **Flow in brief**
 
@@ -119,7 +153,6 @@ _(Add screenshots or GIFs here: `![Screenshot](docs/screenshot.png)`)_
 
 - An **Atlassian Cloud site** (free developer site is fine): <https://developer.atlassian.com/platform/forge/getting-started/>
 - An **Atlassian account** with admin rights on that site
-- A **Devpost account** to submit
 
 ### Software
 
@@ -129,7 +162,7 @@ _(Add screenshots or GIFs here: `![Screenshot](docs/screenshot.png)`)_
 | **npm** | Bundled with Node.js |
 | **Forge CLI** | `npm install -g @forge/cli` |
 | **Git** | Any recent version |
-| **OS** | macOS, Linux, or Windows (WSL2 recommended) |
+| **OS** | macOS, Linux, or Windows |
 | **Browser** | Current Chrome, Edge, Firefox, or Safari |
 | **Docker** | Only if you run a remote agent or backend locally (e.g. Forge Remote / Assignable Agents) |
 
@@ -231,55 +264,26 @@ forge install --upgrade        # make sure the latest version is deployed
 
 ---
 
-## 🎬 Demo Video
-
-- ⏱️ Under **5 minutes**
-- 📺 Uploaded to **YouTube** and set to **Public**
-- Demonstrates the project and any **bonus prize specifics**
-
-**Video link:** `PASTE YOUTUBE LINK HERE`
-
----
-
 ## ✅ How It Meets the Main Technology Requirement
 
 The app is built on **Atlassian Forge** and integrates with the following Atlassian products or platform capabilities:
 
 - [x] Jira
 - [x] Confluence
-- [x] Jira Service Management
 - [x] Teamwork Graph
 - [x] Rovo
 
-> ✏️ Explain in 3–5 sentences which Forge modules you used, which product APIs you call, and how they work together to deliver your core feature.
+> Escalatel-T is a Forge app. A Rovo agent and skill call two Forge actions: one reads the Jira issue, redacts secrets, scores SLA risk and queries Teamwork Graph (via requestGraph) for linked Confluence runbooks, pull requests and the owning team; the other posts the finished brief back to Jira as an ADF comment. A Rovo agent connector sends redacted logs to an external specialist agent over A2A, and the same actions are exposed as MCP tools (rovo:mcp) so engineers can use them from VS Code.
 
 ---
 
 ## 📋 Submission Checklist
 
-Before the deadline, complete the full submission form on Devpost.
-
-- [ ] **Access:** installation link and instructions provided for judges
+- [x] **Access:** installation link and instructions provided for judges
 - [ ] **Demo video:** under 5 minutes, public on YouTube
 - [x] **Category:** ['cotegiry definition, with supporting materials'](./docs/Category%20definition.md)
 - [x] **Explanation:** ['description of how the project meets the main technology requirement'](./docs/Chanllanges.md)
 - [-] **Submit:** entire Devpost form completed before the deadline
-
----
-
-## 📚 Resources
-
-**Build sessions**
-
-- **Forge Remote Agents** (Wednesday, December 3, 2:30pm PST). Caterina Curti (Senior Developer Advocate) and Lars Klint (Principal Developer Advocate) show how Forge Remote Agents connect externally hosted AI agents to Jira, for the Assignable Agents bonus category. Includes a demo and a starter app walkthrough.
-- **Recording: AI workflows with Forge and Rovo.** Danny Thompson (Senior Developer Advocate) and Adam Moore (Group Product Manager, Forge) show how to build AI workflows with Forge and Rovo, followed by live Q&A. Set up Forge first to build along.
-
-**Docs & links**
-
-- [Forge documentation](https://developer.atlassian.com/platform/forge/)
-- [Forge getting started](https://developer.atlassian.com/platform/forge/getting-started/)
-- [Rovo developer docs](https://developer.atlassian.com/platform/forge/)
-- [Codegeist 2026 on Devpost](https://codegeist2026.devpost.com/)
 
 ---
 
@@ -291,8 +295,9 @@ Before the deadline, complete the full submission form on Devpost.
 
 Released under the **MIT License**. See [`LICENSE`](./LICENSE) for details.
 
-<div align="center">
+---
 
+<div align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0052CC&height=100&section=footer" alt="footer" width="100%"/>
 
 **Built with ❤️ on Atlassian Forge for Codegeist 2026**

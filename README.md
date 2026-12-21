@@ -14,7 +14,6 @@
 [![Codegeist 2026](https://img.shields.io/badge/Atlassian-Codegeist%202026-0052CC?style=for-the-badge&logo=atlassian&logoColor=white)](https://codegeist2026.devpost.com/)
 [![Built on Forge](https://img.shields.io/badge/Built%20on-Atlassian%20Forge-0747A6?style=for-the-badge&logo=atlassian&logoColor=white)](https://developer.atlassian.com/platform/forge/)
 [![Devpost](https://img.shields.io/badge/Devpost-Submission-003E54?style=for-the-badge&logo=devpost&logoColor=white)](https://codegeist2026.devpost.com/)
-[![Prize Pool](https://img.shields.io/badge/Prize%20Pool-%24120%2C000%2B-36B37E?style=for-the-badge)](https://codegeist2026.devpost.com/)
 
 ![Category](https://img.shields.io/badge/Category-REPLACE%20ME-6554C0?style=flat-square)
 ![Jira](https://img.shields.io/badge/Jira-0052CC?style=flat-square&logo=jira&logoColor=white)

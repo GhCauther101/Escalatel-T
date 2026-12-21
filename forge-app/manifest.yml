@@ -20,7 +20,7 @@ modules:
   # 1. Core Rovo Agent
   rovo:agent:
     - key: escalatelt-commander
-      name: EscalatelT Brief Agent
+      name: Escalatel-T Brief Agent
       icon: resource:assets;icons/escalatel-t-512.png
 
       description: >

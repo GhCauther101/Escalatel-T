@@ -291,7 +291,7 @@ The app is built on **Atlassian Forge** and integrates with the following Atlass
 
 | Name | Role | Contact |
 |---|---|---|
-| Ildar Karachai | Developer | [Email me](mailto:IldarKarachai@outlook.com) / [GitHub](https://github.com/GhCauther101) |
+| Ildar | Developer | [Email me](mailto:IldarKarachai@outlook.com) / [GitHub](https://github.com/GhCauther101) |
 
 Released under the **MIT License**. See [`LICENSE`](./LICENSE) for details.
 

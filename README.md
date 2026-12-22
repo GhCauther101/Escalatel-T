@@ -27,26 +27,6 @@
 
 ---
 
-## 📑 Table of Contents
-
-1. [About Codegeist](#-about-codegeist)
-2. [The Challenge](#-the-challenge)
-3. [Project Overview](#-project-overview)
-4. [Features](#-features)
-5. [Screenshots](#-screenshots)
-6. [Architecture](#-architecture)
-7. [System Requirements](#-system--requirements)
-8. [Installation & Setup](#-installation--setup)
-9. [Deployment](#-deployment)
-10. [Sharing the App / Installation Link](#-app--sharing)
-11. [Demo Video](#-demo-video)
-12. [How It Meets the Main Technology Requirement](#-how-it-meets-the-main-technology-requirement)
-13. [Submission Checklist](#-submission-checklist)
-14. [Prizes](#-prizes)
-15. [Resources](#-resources)
-16. [Team & License](#-team--license)
-
----
 
 ## 🌍 About Codegeist
 
@@ -76,6 +56,8 @@ The challenge: **build an app on Atlassian's Forge platform that uses that conte
 | **Solution** | 	Escalatel-T is a Rovo agent that turns an escalated Jira ticket into a short, action-ready brief. It scores SLA risk, filters out noise, masks secrets before any model or external call, pulls linked Confluence runbooks, pull requests and the owning team from Teamwork Graph, and can hand redacted logs to an external A2A specialist for a root-cause hypothesis. The brief is posted back to the issue, and the same context is available in VS Code through MCP. |
 | **Target users** | Support and incident-response teams and software developers teams  |
 | **Atlassian products used** | Jira, Confluence, Teamwork Graph, Rovo (agent, skill, agent connector, MCP) |
+
+---
 
 ## ✨ Features
 

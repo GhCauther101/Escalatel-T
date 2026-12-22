@@ -38,7 +38,7 @@
 7. [System Requirements](#-system-requirements)
 8. [Installation & Setup](#-installation--setup)
 9. [Deployment](#-deployment)
-10. [Sharing the App / Installation Link](#-sharing-the-app--installation-link-for-judges)
+10. [Sharing the App / Installation Link](#-app--sharing)
 11. [Demo Video](#-demo-video)
 12. [How It Meets the Main Technology Requirement](#-how-it-meets-the-main-technology-requirement)
 13. [Submission Checklist](#-submission-checklist)

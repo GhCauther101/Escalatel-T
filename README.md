@@ -101,7 +101,7 @@ For more explicit details watch YouTube video.
 
 **Video link:**
 
-<a href="https://www.youtube.com/watch?v=VIDEO_ID">
+<a href="https://youtu.be/lJPCC7T7Umg">
   <img src="https://img.shields.io/badge/YouTube-Watch%20Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch the Escalatel-T demo on YouTube"/>
 </a>
 

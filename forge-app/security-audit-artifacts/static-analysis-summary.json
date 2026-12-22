@@ -1,0 +1,28 @@
+﻿{
+    "overall":  "incomplete",
+    "project":  "H:\\repos\\current\\12.2026\\hackathon\\EscalatelT\\Escalatel-T\\forge-app",
+    "artifacts_dir":  "H:\\repos\\current\\12.2026\\hackathon\\EscalatelT\\Escalatel-T\\forge-app\\security-audit-artifacts",
+    "tools":  {
+                  "fsrt":  {
+                               "status":  "not_run",
+                               "detail":  "download or verification failed: A parameter cannot be found that matches parameter name \u0027MaximumRetryCount\u0027.",
+                               "release":  "v0.1.1",
+                               "findings":  0,
+                               "report":  "fsrt/report.json",
+                               "log":  "fsrt/fsrt.log"
+                           },
+                  "opengrep":  {
+                                   "status":  "not_run",
+                                   "detail":  "download or verification failed: A parameter cannot be found that matches parameter name \u0027MaximumRetryCount\u0027.",
+                                   "version":  "1.16.2",
+                                   "rules_dir":  "C:\\Users\\Administrator\\.copilot\\skills\\forge-security-review\\assets\\opengrep-rules",
+                                   "findings":  0,
+                                   "error_findings":  0,
+                                   "warning_findings":  0,
+                                   "file_errors":  0,
+                                   "json":  "opengrep/results.json",
+                                   "sarif":  "opengrep/results.sarif",
+                                   "log":  "opengrep/opengrep.log"
+                               }
+              }
+}
